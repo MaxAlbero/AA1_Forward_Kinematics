@@ -1,0 +1,318 @@
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.4/staging' branch; Version is '6000.4.9f1 (f7258d6eebbe) revision 16197005'; Using compiler version '194234433'; Build Type 'Release'
+OS: 'Windows 11  (10.0.26200) Enterprise' Language: 'en' Physical Memory: 32535 MB
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-MaximoAlberoFernande" at "2026-11-26T07:55:39.2467692Z"
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-11-26T07:55:39Z
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.4.9f1\Editor\Unity.exe
+-adb2
+-batchMode
+-noUpm
+-name
+AssetImportWorker0
+-projectPath
+C:/Users/MaximoAlberoFernande/Documents/AA1_Forward_Kinematics
+-logFile
+Logs/AssetImportWorker0.log
+-srvPort
+63219
+-licensingIpc
+LicenseClient-MaximoAlberoFernande
+-force-d3d12
+-job-worker-count
+11
+-background-job-worker-count
+8
+-gc-helper-count
+1
+-name
+AssetImport
+Successfully changed project path to: C:/Users/MaximoAlberoFernande/Documents/AA1_Forward_Kinematics
+C:/Users/MaximoAlberoFernande/Documents/AA1_Forward_Kinematics
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Player connection [23812]  Target information:
+
+Player connection [23812]  * "[IP] 192.168.228.39 [Port] 0 [Flags] 2 [Guid] 1594655989 [EditorId] 1594655989 [Version] 1048832 [Id] WindowsEditor(7,N-P0-01-12) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [23812]  * "[IP] 192.168.56.1 [Port] 0 [Flags] 2 [Guid] 1594655989 [EditorId] 1594655989 [Version] 1048832 [Id] WindowsEditor(7,N-P0-01-12) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [23812] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [23812] Host joined alternative multi-casting on [225.0.0.222:34997]...
+JobSystem: Creating JobQueue using job-worker-count value 11
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Library Redirect Path: Library/
+[Physics::Module] Selected backend.
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Initialize engine version: 6000.4.9f1 (f7258d6eebbe)
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.4.9f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path C:/Users/MaximoAlberoFernande/Documents/AA1_Forward_Kinematics/Assets
+Forcing GfxDevice: Direct3D 12
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 3060 (ID=0x2544)
+    Vendor:          NVIDIA
+    VRAM:            8036 MB
+    App VRAM Budget: 7268 MB
+    Driver:          32.0.16.1088
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.4.9f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.4.9f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.4.9f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56320
+CodeReloadManager initialized
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.4.9f1/Editor/Data/PlaybackEngines/WebGLSupport/UnityEditor.WebGL.Extensions.dll
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.4.9f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+[Licensing::Module] Licensing is not yet initialized.
+[Licensing::Client] Error: HandshakeResponse reported an error:
+	ResponseCode: 505
+	ResponseStatus: Unsupported protocol version '1.18.1'.
+[Licensing::Module] Error: Failed to handshake to channel: "LicenseClient-MaximoAlberoFernande"
+[Licensing::IpcConnector] LicenseClient-MaximoAlberoFernande channel disconnected successfully.
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-MaximoAlberoFernande-6000.4.9" at "2026-11-26T07:55:40.4689877Z"
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 26192, path: "C:/Program Files/Unity/Hub/Editor/6000.4.9f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.18.1+9fbee8e
+  Session Id:              504c12151e354897b27d60ac867d2877
+  Correlation Id:          3e05ee49a5dcdd87f5b35beef541a436
+  External correlation Id: 5486060557221349528
+  Machine Id:              zmfs2IqwH03tffCrE4KRNiDLQDA=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-MaximoAlberoFernande-6000.4.9" (connect: 0.00s, validation: 0.00s, handshake: 0.01s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-MaximoAlberoFernande-6000.4.9-notifications" at "2026-11-26T07:55:40.4791092Z"
+[Licensing::Module] Licensing Background thread has ended after 1.23s
+[Licensing::Module] Licensing is initialized (took 0.31s).
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 1375782157011-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.4.9f1/Editor/Data/PlaybackEngines/MetroSupport/UnityEditor.UWP.Extensions.dll
+[Licensing::Client] Successfully resolved entitlement details
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.4.9f1/Editor/Data/PlaybackEngines/AndroidPlayer/UnityEditor.Android.Extensions.dll
+Registered in 0.321136 seconds.
+Native extension for Android target not found
+Native extension for UWP target not found
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+Package Manager log level set to [2]
+[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] Unable to send message (not connected to server process).
+[Package Manager] Cannot connect to Unity Package Manager local server
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  0.384 seconds
+Domain Reload Profiling: 1214ms
+	BeginReloadAssembly (160ms)
+	RebuildCommonClasses (47ms)
+	RebuildNativeTypeToScriptingClass (16ms)
+	initialDomainReloadingComplete (409ms)
+	LoadAllAssembliesAndSetupDomain (196ms)
+		LoadAssemblies (160ms)
+		AnalyzeDomain (185ms)
+			TypeCache.Refresh (183ms)
+				TypeCache.ScanAssembly (167ms)
+	FinalizeReload (385ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (79ms)
+			BeforeProcessingInitializeOnLoad (87ms)
+			ProcessInitializeOnLoadAttributes (111ms)
+			ProcessInitializeOnLoadMethodAttributes (45ms)
+========================================================================
+Worker process is ready to serve import requests
+Import Worker Mode flag is 0x00
+Begin MonoManager ReloadAssembly
+[Licensing::Client] Successfully resolved entitlement details
+Assembly Assembly-CSharp-Editor-firstpass.dll at Library/ScriptAssemblies/Assembly-CSharp-Editor-firstpass.dll not valid. Loading of assembly skipped.
+Assembly Assembly-CSharp-Editor.dll at Library/ScriptAssemblies/Assembly-CSharp-Editor.dll not valid. Loading of assembly skipped.
+Assembly Assembly-CSharp-firstpass.dll at Library/ScriptAssemblies/Assembly-CSharp-firstpass.dll not valid. Loading of assembly skipped.
+Assembly Unity.Multiplayer.Center.Editor.Tests.dll at Library/ScriptAssemblies/Unity.Multiplayer.Center.Editor.Tests.dll not valid. Loading of assembly skipped.
+Assembly Unity.Multiplayer.Center.Tests.dll at Library/ScriptAssemblies/Unity.Multiplayer.Center.Tests.dll not valid. Loading of assembly skipped.
+Native extension for Android target not found
+Native extension for UWP target not found
+Native extension for WindowsStandalone target not found
+Native extension for WebGL target not found
+[Package Manager] Failed to launch server process. Reason: Unity was launched with the -noUpm command-line argument
+[Package Manager] Unable to send message (not connected to server process).
+[Package Manager] Cannot connect to Unity Package Manager local server
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Mono: successfully reloaded assembly
+- Finished resetting the current domain, in  0.273 seconds
+Domain Reload Profiling: 581ms
+	BeginReloadAssembly (174ms)
+		DisableScriptedObjects (4ms)
+		CreateAndSetChildDomain (25ms)
+	RebuildCommonClasses (40ms)
+	RebuildNativeTypeToScriptingClass (13ms)
+	initialDomainReloadingComplete (53ms)
+	LoadAllAssembliesAndSetupDomain (27ms)
+		LoadAssemblies (114ms)
+		AnalyzeDomain (16ms)
+			TypeCache.Refresh (13ms)
+				TypeCache.ScanAssembly (7ms)
+	FinalizeReload (274ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (19ms)
+			BeforeProcessingInitializeOnLoad (71ms)
+			ProcessInitializeOnLoadAttributes (63ms)
+			ProcessInitializeOnLoadMethodAttributes (28ms)
+			AfterProcessingInitializeOnLoad (4ms)
+		AwakeInstancesAfterBackupRestoration (5ms)
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.01 seconds
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 74 unused Assets / (30.2 KB). Loaded Objects now: 693.
+Memory consumption went from 66.5 MB to 66.5 MB.
+Total: 2.565200 ms (FindLiveObjects: 0.031400 ms CreateObjectMapping: 0.006900 ms MarkObjects: 2.456900 ms  DeleteObjects: 0.068400 ms)
+
+========================================================================
+Received Import Request.
+  Time since last request: 1015.001396 seconds.
+  path: Assets/Settings/Lit2DSceneTemplate.scenetemplate
+  importAddress: Guid(d03ed43fc9d8a4f2e9fa70c1c7916eb9) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Settings/Lit2DSceneTemplate.scenetemplate using Guid(d03ed43fc9d8a4f2e9fa70c1c7916eb9) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (Import Result ID: '048624a5b4ceed558fbdf04d610aa022') in 0.1098726 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=e79ae00bbc2bd9c1f2e8ba5e9b5e09f2 DependenciesID=5c0bd2cb90af4e2791144fb1182f67c3 StaticDependenciesID=8fcf58ac9945924203f704a338d26430 
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 3
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000015 seconds.
+  path: Assets/Scenes/FK_test.unity
+  importAddress: Guid(7d00977962bac3d4c96f0e70f0496255) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Scenes/FK_test.unity using Guid(7d00977962bac3d4c96f0e70f0496255) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (Import Result ID: '5aedf0ec105c6edeb98e433b17f62d94') in 0.0032851 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=0d81d5a553412942e322fd84cb4b9593 DependenciesID=77038ec41669f0f3fc702caf3f6cad7d StaticDependenciesID=d9cc705868362a61fb92387f380c94f2 
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000069 seconds.
+  path: Assets/Scenes/LERP.unity
+  importAddress: Guid(b1d8ae491c690bf46ba420163253eaa7) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Scenes/LERP.unity using Guid(b1d8ae491c690bf46ba420163253eaa7) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (Import Result ID: '470312be1b3f6fab5241558cbf1d0905') in 0.0024726 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=08fd9487139095990535c0dd8c26ea8b DependenciesID=802650ca9108937e7dce68bfb4f777a9 StaticDependenciesID=fa54e065311ad8328c1876fd116013fc 
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000080 seconds.
+  path: Assets/Scripts/Rotation3D.cs
+  importAddress: Guid(73c83ea1e4428dc418af0b77e2f0587f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Scripts/Rotation3D.cs using Guid(73c83ea1e4428dc418af0b77e2f0587f) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (Import Result ID: '586b0bfa57ec2b1bf51b261064268bcc') in 0.0045142 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=710fb03ad1f9e38b61caf25db660995d DependenciesID=a4cf78b3a73e03740b74b1710dbf9726 StaticDependenciesID=3ba9485b831496695f97f514478e1712 
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000058 seconds.
+  path: Assets/Settings/Scenes/URP2DSceneTemplate.unity
+  importAddress: Guid(2cda990e2423bbf4892e6590ba056729) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Settings/Scenes/URP2DSceneTemplate.unity using Guid(2cda990e2423bbf4892e6590ba056729) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (Import Result ID: '99246b5083c75c54bad91668eaf7d35d') in 0.0028836 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=f3d6c78dded100f77489401cd6496518 DependenciesID=b383f95498550c1a85235f204e193303 StaticDependenciesID=42be838363dc3e52291f962dbeb3a9fa 
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000074 seconds.
+  path: Assets/Settings/UniversalRP.asset
+  importAddress: Guid(681886c5eb7344803b6206f758bf0b1c) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Settings/UniversalRP.asset using Guid(681886c5eb7344803b6206f758bf0b1c) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (Import Result ID: '2a0a86fac9e2cd4d72db7a82ab36b208') in 0.0026489 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=c24dbe1e3fff67a4b708c97118105b03 DependenciesID=cd02eeeda6ee7504b285aeb126d42133 StaticDependenciesID=77b4882d7706c2f720f024805cdfa0b6 
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000058 seconds.
+  path: Assets/Scripts/FK.cs
+  importAddress: Guid(dfbf4d7fdc9b0084690d981d84cc5fc9) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Scripts/FK.cs using Guid(dfbf4d7fdc9b0084690d981d84cc5fc9) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (Import Result ID: 'd5f3f4ef374de48e46b65b4b59e86804') in 0.0024629 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=01d50638c8b10ccb5a200042454c5012 DependenciesID=a0c2eb140a5874bb3e148c21c6cc22b8 StaticDependenciesID=574b939e3da6b7d3eb011390aaee9713 
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000097 seconds.
+  path: Assets/Scripts/walking.cs
+  importAddress: Guid(76253a910dbc2be40b9fc5506bc043be) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Scripts/walking.cs using Guid(76253a910dbc2be40b9fc5506bc043be) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (Import Result ID: '7e75fa1492e004c69428dff3f37b7451') in 0.0021514 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=4475d7bd129fa590fbebbc356c4be06a DependenciesID=7c3126c9ce9361b6d50373be8799874f StaticDependenciesID=e494cecc0320e060d3cfa3a059817649 
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000051 seconds.
+  path: Assets/Scripts/Complex.cs
+  importAddress: Guid(1519f6b5a36a9a84d8eee34069ca78b4) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Scripts/Complex.cs using Guid(1519f6b5a36a9a84d8eee34069ca78b4) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (Import Result ID: '11a6c5a4371fd394fe4c6ec00961ade3') in 0.002149 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=f3a4a6fdc87433fde70116e956f873fb DependenciesID=89cc62df1b571b996cb417d0b7083be4 StaticDependenciesID=1eef7a24afb46684380811b0ceeadc08 
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000079 seconds.
+  path: Assets/InputSystem_Actions.inputactions
+  importAddress: Guid(2bcd2660ca9b64942af0de543d8d7100) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/InputSystem_Actions.inputactions using Guid(2bcd2660ca9b64942af0de543d8d7100) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (Import Result ID: 'f5bd13685bb75b468d11de1760de3198') in 0.0024539 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=f24357a0e42abddde4f45ca5107cf2ef DependenciesID=b493b92a0afc1f3d84cada64232ffbf4 StaticDependenciesID=5feb92ffe73c327cf3d251e2a11f9686 
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000089 seconds.
+  path: Assets/Scripts/Rotation2D.cs
+  importAddress: Guid(44d15e7a5da118745a52f5d9cbd2a730) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Scripts/Rotation2D.cs using Guid(44d15e7a5da118745a52f5d9cbd2a730) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (Import Result ID: '235809515a1f9a61f943cdf590b8732f') in 0.0022505 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=e08f19d4522c0855c7f99ed0d6b545b7 DependenciesID=4d25bf15135cfca18edc774abe71ab38 StaticDependenciesID=27794b39580ee44fc082ce9dc215dec9 
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000101 seconds.
+  path: Assets/DefaultVolumeProfile.asset
+  importAddress: Guid(3f9215ea0144899419cfbc0957140d3f) Importer(815301076,1909f56bfc062723c751e8b465ee728b)
+Start importing Assets/DefaultVolumeProfile.asset using Guid(3f9215ea0144899419cfbc0957140d3f) Importer(815301076,1909f56bfc062723c751e8b465ee728b) (PreviewImporter) -> (Import Result ID: '0f9cb91680dd1d8c3f25555546cd16f0') in 0.0021151 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=69fe006145016d29bb327cea1225d966 DependenciesID=8c0026ae00f4893b6f73da5606ee2d25 StaticDependenciesID=9d368c8d22a63542387663271838b63a 
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000011 seconds.
+  path: Assets/Scripts/Testing_Slerp.cs
+  importAddress: Guid(d17bb8bc41e0ff44c8b816b61d6a93f0) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d)
+Start importing Assets/Scripts/Testing_Slerp.cs using Guid(d17bb8bc41e0ff44c8b816b61d6a93f0) Importer(2089858483,b0f066a214c2f5e87bad3c948f4d605d) (ScriptedImporter) -> (Import Result ID: '9b0ead518ee968a2ff2d343457a257fe') in 0.0025015 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=f7ec6c506e634c5bffd83950393a7390 DependenciesID=e7343903d32fcb542c77c9e07728c452 StaticDependenciesID=7350ca86967984299c495814740b7f58 
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 0
+
