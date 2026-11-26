@@ -34,12 +34,19 @@ public class RobotKeyboardInput : MonoBehaviour
             robot.RotateHeldObject(yAxis, objectRotationStep);
             Debug.Log("Rotando");
         }
-        if (Input.GetKeyDown(KeyCode.X)) robot.RotateHeldObject(yAxis, -objectRotationStep); 
-        if (Input.GetKeyDown(KeyCode.C)) robot.RotateHeldObject(zAxis, objectRotationStep); 
-        if (Input.GetKeyDown(KeyCode.V)) robot.RotateHeldObject(zAxis, -objectRotationStep); 
-        if (Input.GetKeyDown(KeyCode.B)) robot.RotateHeldObject(xAxis, objectRotationStep); 
-        if (Input.GetKeyDown(KeyCode.N)) robot.RotateHeldObject(xAxis, -objectRotationStep); 
-        
+
+        if (Input.GetKeyDown(KeyCode.X)) robot.RotateHeldObject(yAxis, -objectRotationStep);
+        if (Input.GetKeyDown(KeyCode.C)) robot.RotateHeldObject(zAxis, objectRotationStep);
+        if (Input.GetKeyDown(KeyCode.V)) robot.RotateHeldObject(zAxis, -objectRotationStep);
+        if (Input.GetKeyDown(KeyCode.B)) robot.RotateHeldObject(xAxis, objectRotationStep);
+        if (Input.GetKeyDown(KeyCode.N)) robot.RotateHeldObject(xAxis, -objectRotationStep);
+
+        float fwd = 0f, turn = 0f;
+        if (Input.GetKey(KeyCode.UpArrow)) fwd += 1f;
+        if (Input.GetKey(KeyCode.DownArrow)) fwd -= 1f;
+        if (Input.GetKey(KeyCode.RightArrow)) turn += 1f;
+        if (Input.GetKey(KeyCode.LeftArrow)) turn -= 1f;
+        robot.SetBaseInput(fwd, turn);
     }
 
     void OnGUI()
@@ -50,6 +57,7 @@ public class RobotKeyboardInput : MonoBehaviour
             "Q/A W/S E/D R/F: articulaciones 0-3\n" +
             "G: agarrar / soltar\n" +
             "Z/X C/V B/N: girar objeto\n" +
+            "Flechas: mover / girar base\n" +
             (robot.IsHolding ? "[Sosteniendo objeto]\n" : "") +
             (robot.IsBlocked ? "[COLISION: movimiento bloqueado]" : "");
 

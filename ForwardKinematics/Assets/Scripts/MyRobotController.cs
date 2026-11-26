@@ -26,6 +26,18 @@ public class MyRobotController : MonoBehaviour
     public float releaseSpeed = 1.0f;
     public float rotateDuration = 0.8f;
 
+    [Header("Cuerpo")]
+    public float moveSpeed = 2f;
+    public float turnSpeed = 90f;
+    public float baseRadius = 0.4f;
+    public float baseHeight = 0.6f;
+
+    private Vector3 basePos;
+    private float baseYaw;
+    private MyQuaternion baseRot0;
+    private float moveInput, turnInput;
+    private Vector3[] baseSeg = new Vector3[2];
+
     public bool IsBlocked { get; private set; }
     public bool IsHolding { get { return held != null; } }
     public Vector3 TipPosition { get { return pos[n]; } }
@@ -52,6 +64,10 @@ public class MyRobotController : MonoBehaviour
     {
         if (baseTransform == null) baseTransform = transform;
 
+        basePos = baseTransform.position;
+        baseYaw = 0f;
+        baseRot0 = MyQuaternion.FromUnity(baseTransform.rotation);
+
         n = joints.Count;
         axes = new Vector3[n];
         links = new Vector3[n];
@@ -71,7 +87,7 @@ public class MyRobotController : MonoBehaviour
             angles[i] = j.angle;
         }
 
-        ComputeFK(angles, pos, rot);
+        ComputeFK(angles, pos, rot, basePos, baseYaw);
     }
     void Start()
     {
@@ -172,8 +188,13 @@ public class MyRobotController : MonoBehaviour
         heldT = 0f;
         return true;
     }
+    public void SetBaseInput(float forward, float turn)
+    {
+        moveInput = Mathf.Clamp(forward, -1f, 1f);
+        turnInput = Mathf.Clamp(turn, -1f, 1f);
+    }
 
-    private void ComputeFK(float[] a, Vector3[] p, MyQuaternion[] r)
+    private void ComputeFK(float[] a, Vector3[] p, MyQuaternion[] r, Vector3 bPos, float bYaw)
     {
         for (int i = 0; i < n; i++)
         {
@@ -181,10 +202,33 @@ public class MyRobotController : MonoBehaviour
             links[i] = joints[i].link;
         }
 
-        FK.Chain(baseTransform.position,
-                 MyQuaternion.FromUnity(baseTransform.rotation),
-                 axes, links, a, p, r);
+        MyQuaternion yawQ = new MyQuaternion(new Vector3(0f, 1f, 0f), bYaw);
+        MyQuaternion bRot = MyQuaternion.Multiply(yawQ, baseRot0).Normalize();
+
+        FK.Chain(bPos, bRot, axes, links, a, p, r);
     }
+
+    private bool RobotCollides(Vector3[] p, MyQuaternion[] r, Vector3 bPos)
+    {
+        // Cuerpo de la base: segmento vertical sobre el suelo
+        baseSeg[0] = bPos + new Vector3(0f, baseRadius + 0.02f, 0f);
+        baseSeg[1] = bPos + new Vector3(0f, baseHeight, 0f);
+        if (CollisionChecker.ChainCollides(baseSeg, baseRadius, 3, 0, obstacles, floorY))
+            return true;
+
+        if (CollisionChecker.ChainCollides(p, linkRadius, samplesPerLink, skipLinks, obstacles, floorY))
+            return true;
+
+        if (held != null)
+        {
+            Vector3 hp = HeldWorldPos(p[n], r[n - 1]);
+            if (CollisionChecker.SphereHits(hp, heldRadius - 0.02f, obstacles, floorY - 0.01f))
+                return true;
+        }
+        return false;
+    }
+
+
     private void StepJoints(float dt)
     {
         float damping = 2f * Mathf.Sqrt(stiffness); // amortiguamiento critico
@@ -211,11 +255,33 @@ public class MyRobotController : MonoBehaviour
             newVel[i] = v;
         }
 
-        ComputeFK(angles, posTrial, rotTrial);
+        // Base
+        float newYaw = baseYaw + turnInput * turnSpeed * Mathf.Deg2Rad * dt;
+        MyQuaternion yawQ = new MyQuaternion(new Vector3(0f, 1f, 0f), newYaw);
+        Vector3 forward = Rotation3D.QuaternionRot(new Vector3(0f, 0f, 1f), yawQ);
+        Vector3 newBasePos = basePos + forward * (moveInput * moveSpeed * dt);
 
-        if (RobotCollides(posTrial, rotTrial))
+        bool baseMoving = Mathf.Abs(moveInput) > 0f || Mathf.Abs(turnInput) > 0f;
+
+        // Intento 1: brazo + base
+        Vector3 tryPos = newBasePos;
+        float tryYaw = newYaw;
+        ComputeFK(angles, posTrial, rotTrial, tryPos, tryYaw);
+        bool hit = RobotCollides(posTrial, rotTrial, tryPos);
+        bool baseBlocked = false;
+
+        // Intento 2: si choca, probar solo el brazo con la base quieta
+        if (hit && baseMoving)
         {
-            // Movimiento rechazado: nos quedamos donde estabamos.
+            baseBlocked = true;
+            tryPos = basePos;
+            tryYaw = baseYaw;
+            ComputeFK(angles, posTrial, rotTrial, tryPos, tryYaw);
+            hit = RobotCollides(posTrial, rotTrial, tryPos);
+        }
+
+        if (hit)
+        {
             IsBlocked = true;
             for (int i = 0; i < n; i++)
             {
@@ -225,7 +291,10 @@ public class MyRobotController : MonoBehaviour
             return;
         }
 
-        IsBlocked = false;
+        IsBlocked = baseBlocked;
+        basePos = tryPos;
+        baseYaw = tryYaw;
+
         for (int i = 0; i < n; i++)
         {
             joints[i].angle = angles[i];
@@ -234,21 +303,6 @@ public class MyRobotController : MonoBehaviour
 
         Vector3[] tp = pos; pos = posTrial; posTrial = tp;
         MyQuaternion[] tr = rot; rot = rotTrial; rotTrial = tr;
-    }
-
-    private bool RobotCollides(Vector3[] p, MyQuaternion[] r)
-    {
-        if (CollisionChecker.ChainCollides(p, linkRadius, samplesPerLink, skipLinks, obstacles, floorY))
-            return true;
-
-        if (held != null)
-        {
-            Vector3 hp = HeldWorldPos(p[n], r[n - 1]);
-            // Radio ligeramente reducido para poder apoyar el objeto sin que cuente como choque.
-            if (CollisionChecker.SphereHits(hp, heldRadius - 0.02f, obstacles, floorY - 0.01f))
-                return true;
-        }
-        return false;
     }
 
     private Vector3 HeldWorldPos(Vector3 tip, MyQuaternion R)
@@ -305,6 +359,10 @@ public class MyRobotController : MonoBehaviour
 
     private void UpdateVisuals()
     {
+        baseTransform.position = basePos;
+        baseTransform.rotation = MyQuaternion.Multiply(
+        new MyQuaternion(new Vector3(0f, 1f, 0f), baseYaw), baseRot0).ToUnity();
+
         for (int i = 0; i < n; i++)
         {
             if (joints[i].visual != null)
