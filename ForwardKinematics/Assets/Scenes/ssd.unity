@@ -385,6 +385,10 @@ MonoBehaviour:
   grabDistance: 0.8
   releaseSpeed: 1
   rotateDuration: 0.8
+  moveSpeed: 2
+  turnSpeed: 90
+  baseRadius: 0.4
+  baseHeight: 0.6
 --- !u!4 &199374291
 Transform:
   m_ObjectHideFlags: 0
@@ -612,7 +616,6 @@ MonoBehaviour:
   robot: {fileID: 199374290}
   jointSpeed: 1.2
   objectRotationStep: 0.7853982
-  debugBox: {fileID: 1837076535}
 --- !u!4 &494830778
 Transform:
   m_ObjectHideFlags: 0
