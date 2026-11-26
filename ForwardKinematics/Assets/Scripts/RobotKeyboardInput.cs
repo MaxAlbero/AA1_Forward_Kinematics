@@ -5,7 +5,6 @@ public class RobotKeyboardInput : MonoBehaviour
     public MyRobotController robot;
     public float jointSpeed = 1.2f;                 // rad/s mientras se mantiene la tecla
     public float objectRotationStep = Mathf.PI / 4; // 45 grados
-    public Transform debugBox;
     private static readonly KeyCode[] plus = { KeyCode.Q, KeyCode.W, KeyCode.E, KeyCode.R };
     private static readonly KeyCode[] minus = { KeyCode.A, KeyCode.S, KeyCode.D, KeyCode.F };
 
@@ -32,7 +31,7 @@ public class RobotKeyboardInput : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Z))
         {
             robot.RotateHeldObject(yAxis, objectRotationStep);
-            Debug.Log("Rotando");
+            //Debug.Log("Rotando");
         }
 
         if (Input.GetKeyDown(KeyCode.X)) robot.RotateHeldObject(yAxis, -objectRotationStep);
@@ -62,20 +61,5 @@ public class RobotKeyboardInput : MonoBehaviour
             (robot.IsBlocked ? "[COLISION: movimiento bloqueado]" : "");
 
         GUI.Label(new Rect(10, 10, 420, 120), text);
-        //string dbg = "joints: " + robot.joints.Count + "\n";
-        //for (int i = 0; i < robot.joints.Count; i++)
-        //{
-        //    RobotJoint j = robot.joints[i];
-        //    dbg += i + "  ang=" + j.angle.ToString("F2") + "  tgt=" + j.target.ToString("F2")
-        //         + "  min=" + j.minAngle + "  max=" + j.maxAngle + "  vmax=" + j.maxSpeed + "\n";
-        //}
-        //GUI.Label(new Rect(10, 130, 500, 200), dbg);
-        //if (debugBox != null)
-        //{
-        //    float d = (debugBox.position - robot.TipPosition).magnitude;
-        //    GUI.Label(new Rect(10, 340, 500, 40),
-        //        "Distancia pinza-caja: " + d.ToString("F2") + "  (agarra si < " + robot.grabDistance + ")");
-        //}
     }
-
 }

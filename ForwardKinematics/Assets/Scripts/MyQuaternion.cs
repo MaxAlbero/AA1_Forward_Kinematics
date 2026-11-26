@@ -26,11 +26,6 @@ public class MyQuaternion
         this.z = axis.z * s;
     }
 
-    public static MyQuaternion IdentityQuaternion()
-    {
-        return new MyQuaternion(1, 0, 0, 0);
-    }
-
     public float Norm()
     {
         return (float)Mathf.Sqrt(w * w + x * x + y * y + z * z);
