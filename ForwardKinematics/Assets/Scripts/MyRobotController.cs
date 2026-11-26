@@ -352,7 +352,7 @@ public class MyRobotController : MonoBehaviour
 
             // Frena al acercarse al apoyo para que la entrega sea suave.
             float speed = Mathf.Clamp(dist * 3f, 0.2f, releaseSpeed);
-            p.y = Mathf.MoveTowards(p.y, targetY, speed * dt);
+            p.y = p.y - Mathf.Min(speed * dt, dist);
             o.position = p;
         }
     }
