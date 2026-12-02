@@ -11,17 +11,29 @@ public static class CollisionChecker
         return dx * dx + dy * dy + dz * dz < r * r;
     }
 
-    public static bool SphereHits(Vector3 c, float r, List<Transform> obstacles, float floorY)
+    // Devuelve el obstaculo con el que choca la esfera (o null). El suelo no tiene Transform.
+    public static Transform WhoHits(Vector3 c, float r, List<Transform> obstacles)
     {
-        if (c.y - r < floorY) return true;
-
         for (int i = 0; i < obstacles.Count; i++)
         {
             Transform o = obstacles[i];
             if (o == null) continue;
-            if (SphereBox(c, r, o.position, o.lossyScale * 0.5f)) return true;
+
+            // Centro de la esfera en el marco del obstaculo, en unidades de mundo
+            // (asi se respeta la rotacion del obstaculo).
+            Vector3 s = o.lossyScale;
+            Vector3 local = Vector3.Scale(o.InverseTransformPoint(c), s);
+            Vector3 half = new Vector3(Mathf.Abs(s.x), Mathf.Abs(s.y), Mathf.Abs(s.z)) * 0.5f;
+
+            if (SphereBox(local, r, Vector3.zero, half)) return o;
         }
-        return false;
+        return null;
+    }
+
+    public static bool SphereHits(Vector3 c, float r, List<Transform> obstacles, float floorY)
+    {
+        if (c.y - r < floorY) return true;
+        return WhoHits(c, r, obstacles) != null;
     }
 
     public static bool ChainCollides(

@@ -214,10 +214,18 @@ public class MyRobotController : MonoBehaviour
         baseSeg[0] = bPos + new Vector3(0f, baseRadius + 0.02f, 0f);
         baseSeg[1] = bPos + new Vector3(0f, baseHeight, 0f);
         if (CollisionChecker.ChainCollides(baseSeg, baseRadius, 3, 0, obstacles, floorY))
-            return true;
+        {
+            Debug.Log("Base collides");
+
+        return true;
+        }
 
         if (CollisionChecker.ChainCollides(p, linkRadius, samplesPerLink, skipLinks, obstacles, floorY))
+        {
+            Debug.Log("Brazos collides");
+
             return true;
+        }
 
         if (held != null)
         {
