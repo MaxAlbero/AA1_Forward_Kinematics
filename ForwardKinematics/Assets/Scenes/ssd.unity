@@ -557,10 +557,19 @@ MonoBehaviour:
   - {fileID: 625613677}
   - {fileID: 293228145}
   - {fileID: 1600831558}
+  - {fileID: 2070021596}
   - {fileID: 1108381781}
   - {fileID: 720127248}
   - {fileID: 1458813316}
   - {fileID: 315191655}
+  - {fileID: 1372018379}
+  - {fileID: 306911895}
+  - {fileID: 1013537863}
+  - {fileID: 410591066}
+  - {fileID: 425034810}
+  - {fileID: 1233560067}
+  - {fileID: 1758046753}
+  - {fileID: 572303897}
   floorY: -1.77
   linkRadius: 0.1
   samplesPerLink: 6
@@ -572,8 +581,9 @@ MonoBehaviour:
   rotateDuration: 0.8
   moveSpeed: 2
   turnSpeed: 90
-  baseRadius: 0.4
-  baseHeight: 0.6
+  baseHalfExtents: {x: 0.5, y: 0.4, z: 0.5}
+  basePointRadius: 0.05
+  baseSamplesPerAxis: 3
 --- !u!4 &199374291
 Transform:
   m_ObjectHideFlags: 0
