@@ -5,7 +5,6 @@ public class RobotKeyboardInput : MonoBehaviour
     public MyRobotController robot;
     public float jointSpeed = 1.2f;                 // rad/s mientras se mantiene la tecla
     public float objectRotationStep = Mathf.PI / 4; // 45 grados
-    public Transform debugBox;
     private static readonly KeyCode[] plus = { KeyCode.Q, KeyCode.W, KeyCode.E, KeyCode.R };
     private static readonly KeyCode[] minus = { KeyCode.A, KeyCode.S, KeyCode.D, KeyCode.F };
 
