@@ -121,16 +121,6 @@ public class MyRobotController : MonoBehaviour
         UpdateFalling(dt);
         UpdateVisuals();
     }
-    public void SetJointTarget(int index, float angleRad)
-    {
-        if (index < 0 || index >= n) return;
-        joints[index].target = joints[index].Clamp(angleRad);
-    }
-
-    public void SetJointTargetDegrees(int index, float angleDeg)
-    {
-        SetJointTarget(index, angleDeg * Mathf.Deg2Rad);
-    }
 
     public void AddToJointTarget(int index, float deltaRad)
     {
