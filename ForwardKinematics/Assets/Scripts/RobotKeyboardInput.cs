@@ -62,20 +62,5 @@ public class RobotKeyboardInput : MonoBehaviour
             (robot.IsBlocked ? "[COLISION: movimiento bloqueado]" : "");
 
         GUI.Label(new Rect(10, 10, 420, 120), text);
-        //string dbg = "joints: " + robot.joints.Count + "\n";
-        //for (int i = 0; i < robot.joints.Count; i++)
-        //{
-        //    RobotJoint j = robot.joints[i];
-        //    dbg += i + "  ang=" + j.angle.ToString("F2") + "  tgt=" + j.target.ToString("F2")
-        //         + "  min=" + j.minAngle + "  max=" + j.maxAngle + "  vmax=" + j.maxSpeed + "\n";
-        //}
-        //GUI.Label(new Rect(10, 130, 500, 200), dbg);
-        //if (debugBox != null)
-        //{
-        //    float d = (debugBox.position - robot.TipPosition).magnitude;
-        //    GUI.Label(new Rect(10, 340, 500, 40),
-        //        "Distancia pinza-caja: " + d.ToString("F2") + "  (agarra si < " + robot.grabDistance + ")");
-        //}
     }
-
 }
