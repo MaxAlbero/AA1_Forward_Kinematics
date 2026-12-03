@@ -31,7 +31,6 @@ public class RobotKeyboardInput : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Z))
         {
             robot.RotateHeldObject(yAxis, objectRotationStep);
-            Debug.Log("Rotando");
         }
 
         if (Input.GetKeyDown(KeyCode.X)) robot.RotateHeldObject(yAxis, -objectRotationStep);
