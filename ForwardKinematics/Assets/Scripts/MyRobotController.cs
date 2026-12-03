@@ -29,14 +29,17 @@ public class MyRobotController : MonoBehaviour
     [Header("Cuerpo")]
     public float moveSpeed = 2f;
     public float turnSpeed = 90f;
-    public float baseRadius = 0.4f;
-    public float baseHeight = 0.6f;
+    [Tooltip("Mitad del tamano del cubo de la base (en metros). El pivote de la base se asume en el CENTRO del cubo.")]
+    public Vector3 baseHalfExtents = new Vector3(0.5f, 0.4f, 0.5f);
+    [Tooltip("Radio de los puntos usados para comprobar la caja de la base.")]
+    public float basePointRadius = 0.05f;
+    [Tooltip("Puntos por eje para muestrear la caja de la base (minimo 2).")]
+    public int baseSamplesPerAxis = 3;
 
     private Vector3 basePos;
     private float baseYaw;
     private MyQuaternion baseRot0;
     private float moveInput, turnInput;
-    private Vector3[] baseSeg = new Vector3[2];
 
     public bool IsBlocked { get; private set; }
     public bool IsHolding { get { return held != null; } }
@@ -208,16 +211,47 @@ public class MyRobotController : MonoBehaviour
         FK.Chain(bPos, bRot, axes, links, a, p, r);
     }
 
-    private bool RobotCollides(Vector3[] p, MyQuaternion[] r, Vector3 bPos)
+    // La base es un cubo cuyo pivote (bPos) esta en su centro.
+    // Se muestrea su volumen con puntos (esquinas, aristas, caras e interior) girados con el yaw.
+    private bool BaseCollides(Vector3 bPos, float yaw)
     {
-        // Cuerpo de la base: segmento vertical sobre el suelo
-        baseSeg[0] = bPos + new Vector3(0f, baseRadius + 0.02f, 0f);
-        baseSeg[1] = bPos + new Vector3(0f, baseHeight, 0f);
-        if (CollisionChecker.ChainCollides(baseSeg, baseRadius, 3, 0, obstacles, floorY))
+        MyQuaternion yawQ = new MyQuaternion(new Vector3(0f, 1f, 0f), yaw);
+        int k = Mathf.Max(2, baseSamplesPerAxis);
+
+        for (int ix = 0; ix < k; ix++)
+            for (int iy = 0; iy < k; iy++)
+                for (int iz = 0; iz < k; iz++)
+                {
+                    // t en [-1, 1]
+                    float tx = 2f * ix / (k - 1) - 1f;
+                    float ty = 2f * iy / (k - 1) - 1f;
+                    float tz = 2f * iz / (k - 1) - 1f;
+
+                    Vector3 local = new Vector3(
+                        tx * baseHalfExtents.x,
+                        ty * baseHalfExtents.y,
+                        tz * baseHalfExtents.z);
+
+                    Vector3 p = bPos + Rotation3D.QuaternionRot(local, yawQ);
+                    if (CollisionChecker.SphereHits(p, basePointRadius, obstacles, floorY))
+                        return true;
+                }
+        return false;
+    }
+
+    private bool RobotCollides(Vector3[] p, MyQuaternion[] r, Vector3 bPos, float yaw)
+    {
+        if (BaseCollides(bPos, yaw))
+        {
+            Debug.Log("Base collides");
             return true;
+        }
 
         if (CollisionChecker.ChainCollides(p, linkRadius, samplesPerLink, skipLinks, obstacles, floorY))
+        {
+            Debug.Log("Brazos collides");
             return true;
+        }
 
         if (held != null)
         {
@@ -267,7 +301,7 @@ public class MyRobotController : MonoBehaviour
         Vector3 tryPos = newBasePos;
         float tryYaw = newYaw;
         ComputeFK(angles, posTrial, rotTrial, tryPos, tryYaw);
-        bool hit = RobotCollides(posTrial, rotTrial, tryPos);
+        bool hit = RobotCollides(posTrial, rotTrial, tryPos, tryYaw);
         bool baseBlocked = false;
 
         // Intento 2: si choca, probar solo el brazo con la base quieta
@@ -277,7 +311,7 @@ public class MyRobotController : MonoBehaviour
             tryPos = basePos;
             tryYaw = baseYaw;
             ComputeFK(angles, posTrial, rotTrial, tryPos, tryYaw);
-            hit = RobotCollides(posTrial, rotTrial, tryPos);
+            hit = RobotCollides(posTrial, rotTrial, tryPos, tryYaw);
         }
 
         if (hit)
@@ -377,5 +411,17 @@ public class MyRobotController : MonoBehaviour
                 lines[i].SetPosition(1, pos[i + 1]);
             }
         }
+    }
+
+    // Dibuja la caja de colision de la base en la vista Scene para ajustarla a ojo.
+    void OnDrawGizmosSelected()
+    {
+        Vector3 c = Application.isPlaying ? basePos : (baseTransform != null ? baseTransform.position : transform.position);
+        Quaternion q = Application.isPlaying ? Quaternion.Euler(0f, baseYaw * Mathf.Rad2Deg, 0f) : Quaternion.identity;
+
+        Gizmos.color = Color.green;
+        Gizmos.matrix = Matrix4x4.TRS(c, q, Vector3.one);
+        Gizmos.DrawWireCube(Vector3.zero, baseHalfExtents * 2f);
+        Gizmos.matrix = Matrix4x4.identity;
     }
 }
